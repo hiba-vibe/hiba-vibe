@@ -103,7 +103,7 @@ def stats(weeks, repos):
     cur, best = streaks(days)
     b = heading("On GitHub", "Public activity in the last 12 months")
     items = ((sum(n for _, n in days), "contributions"), (sum(1 for _, n in days if n), "active days"),
-             (best, "days, best streak"), (cur, "days, current streak") if cur else (repos, "public repositories"))
+             (best, "best streak (days)"), (cur, "current streak (days)") if cur else (repos, "public repositories"))
     for i, (n, l) in enumerate(items):
         x = 32 + i * 197
         b += inner(x, 84, 185, 78) + text(x + 16, 119, f"{n:,}", 25, "b", BLUE) + text(x + 16, 144, l, 14.5)
